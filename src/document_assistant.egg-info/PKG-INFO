@@ -1,0 +1,18 @@
+Metadata-Version: 2.4
+Name: document-assistant
+Version: 0.1.0
+Summary: A document assistant 
+Requires-Python: >=3.11
+Requires-Dist: langchain
+Requires-Dist: langchain-core
+Requires-Dist: langchain-community
+Requires-Dist: langchain-text-splitters
+Requires-Dist: langchain-ollama
+Requires-Dist: faiss-cpu
+Requires-Dist: pypdf
+Requires-Dist: docx2txt
+Requires-Dist: dotenv
+Requires-Dist: sqlalchemy
+Requires-Dist: rank_bm25
+Requires-Dist: streamlit
+Requires-Dist: transformers

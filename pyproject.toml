@@ -1,0 +1,39 @@
+
+
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "document-assistant"
+version = "0.1.0"
+description = "A document assistant "
+requires-python = ">=3.11"
+dependencies = [
+  "langchain",
+  "langchain-core",
+  "langchain-community",
+  "langchain-text-splitters", 
+  "langchain-ollama",
+  "faiss-cpu",
+  "pypdf",
+  "docx2txt",
+  'dotenv',
+  "sqlalchemy", 
+  "rank_bm25",
+  "streamlit",
+  "transformers"
+]
+
+[tool.setuptools]
+py-modules = ["main"]
+package-dir = {"" = "src"}
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+
+
+[project.scripts]
+doc = "main:main"
+
