@@ -14,8 +14,7 @@ def main():
     chain = create_doc_chain(retriever)
     result = chain.invoke(
         {
-            "language": "english",
-            "input": "fill the blank : ____ is a major source of greenhouse gas emissions in many urban areas.",
+            "input": "آکسون چیست",
         },
         config={"configurable": {"session_id": "session-1"}},
     )

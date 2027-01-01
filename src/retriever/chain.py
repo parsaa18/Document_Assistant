@@ -21,6 +21,7 @@ from context import (
 
 from .helper import format_docs
 from .prompts import context_prompt, qa_prompt
+from .language import detect_language
 
 ctx_chain = context_prompt | llm
 qa_chain = qa_prompt | llm
@@ -95,8 +96,10 @@ def create_doc_chain(retriever):
 
     context_chain = create_context_chain(retriever, budget)
 
+    language_chain = RunnableLambda(lambda x: detect_language(x["input"]))
     rag_chain = (
-        RunnablePassthrough.assign(chat_history=history_chain)
+        RunnablePassthrough.assign(language=language_chain)
+        | RunnablePassthrough.assign(chat_history=history_chain)
         | RunnablePassthrough.assign(search_query=question_chain)
         | RunnablePassthrough.assign(context=context_chain)
         | RunnableLambda(lambda x: verify_qa_input(x, budget))

@@ -92,13 +92,6 @@ with st.sidebar:
             st.session_state.session_id = session_id
             st.rerun()
 
-    st.divider()
-
-    language = st.selectbox(
-        "Response language",
-        ["English", "Farsi"],
-    )
-
 
 # --------------------------------------------------
 # Main chat interface
@@ -137,10 +130,7 @@ if prompt := st.chat_input("Ask something about your documents..."):
     with st.chat_message("assistant"):
         with st.spinner("Thinking..."):
             response = chain.invoke(
-                {
-                    "input": prompt,
-                    "language": language.lower(),
-                },
+                {"input": prompt},
                 config={
                     "configurable": {
                         "session_id": st.session_state.session_id,
