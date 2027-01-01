@@ -2,7 +2,7 @@ from langchain_core.messages import trim_messages
 from models import llm
 from retriever import format_docs
 from .budget import ContextBudget
-from .token_counter import calculate_remaining_budget, count_prompt_tokens
+from .token_counter import count_prompt_tokens
 
 
 def trim_history(messages, max_tokens: int):

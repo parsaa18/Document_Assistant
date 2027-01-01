@@ -16,7 +16,6 @@ from context import (
     trim_documents,
     count_prompt_tokens,
     verify_prompt_budget,
-    calculate_remaining_budget,
 )
 
 from .helper import format_docs
@@ -39,11 +38,9 @@ def create_context_chain(retriever, budget: ContextBudget):
             context="",
             language=inputs["language"],
         )
+        remaining = budget.available_input_tokens - prompt_tokens
 
-        return calculate_remaining_budget(
-            prompt_tokens,
-            budget,
-        )
+        return max(0, min(remaining, budget.max_document_tokens))
 
     return (
         RunnablePassthrough.assign(documents=retrieve_chain)
