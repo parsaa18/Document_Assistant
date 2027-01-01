@@ -1,1 +1,1 @@
-from .model import embedding, llm
+from .model import embedding, llm, cross_encoder

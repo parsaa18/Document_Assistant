@@ -3,7 +3,7 @@ from uuid import uuid4
 
 from ingestion import load_chunks
 from store import load_vector_store, get_session_history
-from retriever import create_doc_chain, create_hybrid_retriever
+from retriever import create_doc_chain, create_retriever_with_reranker
 
 from store import (
     init_sessions_table,
@@ -43,7 +43,7 @@ initialize_session_manager()
 def initialize_chain():
     chunks = load_chunks()
     store = load_vector_store()
-    retriever = create_hybrid_retriever(store, chunks)
+    retriever = create_retriever_with_reranker(store, chunks)
 
     return create_doc_chain(retriever)
 
