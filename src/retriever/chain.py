@@ -47,11 +47,10 @@ def create_context_chain(retriever, budget: ContextBudget):
 
     return (
         RunnablePassthrough.assign(documents=retrieve_chain)
-        | RunnablePassthrough.assign(document_budget=RunnableLambda(calculate_budget))
         | RunnableLambda(
             lambda x: trim_documents(
                 x["documents"],
-                x["document_budget"],
+                calculate_budget(x),
             )
         )
         | RunnableLambda(format_docs)
@@ -97,6 +96,7 @@ def create_doc_chain(retriever):
     context_chain = create_context_chain(retriever, budget)
 
     language_chain = RunnableLambda(lambda x: detect_language(x["input"]))
+
     rag_chain = (
         RunnablePassthrough.assign(language=language_chain)
         | RunnablePassthrough.assign(chat_history=history_chain)
